@@ -329,12 +329,20 @@ class WikiForumHooks implements
 		// @todo Split into one table per file
 		if ( $db->getType() === 'postgres' ) {
 			$file = "$dir/wikiforum.postgres.sql";
+		} elseif ( $db->getType() === 'sqlite' ) {
+			$file = "$dir/wikiforum.sqlite.sql";
 		}
 
 		$updater->addExtensionTable( 'wikiforum_category', $file );
 		$updater->addExtensionTable( 'wikiforum_forums', $file );
 		$updater->addExtensionTable( 'wikiforum_threads', $file );
 		$updater->addExtensionTable( 'wikiforum_replies', $file );
+
+		// SQLite starts with the current schema. The legacy patches below use
+		// MySQL-specific DDL and are only needed by earlier installations.
+		if ( $db->getType() === 'sqlite' ) {
+			return;
+		}
 
 		// upgrade from pre 1.3.0-SW
 		if ( !$db->fieldExists( 'wikiforum_category', 'wfc_added_user_ip', __METHOD__ ) ) {
