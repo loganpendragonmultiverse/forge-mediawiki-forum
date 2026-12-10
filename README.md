@@ -1,6 +1,8 @@
 # MediaWiki Forum
 
-This Logan Pendragon Forge fork of [WikiForum](https://www.mediawiki.org/wiki/Extension:WikiForum) adds discussion boards to MediaWiki through `Special:WikiForum`. Michael Chlebek, Jack Phoenix, Adam Carter, and the upstream contributors built WikiForum. Their source history and [GPL-3.0-or-later license](COPYING) are retained.
+MediaWiki Forum is a Logan Pendragon Forge project based on [WikiForum](https://www.mediawiki.org/wiki/Extension:WikiForum). It adds discussion boards through `Special:WikiForum`. Michael Chlebek, Jack Phoenix, Adam Carter, and the upstream contributors built WikiForum. Their source history and [GPL-3.0-or-later license](COPYING) are retained.
+
+See the [Forge changelog](CHANGELOG.md), [development notes](DEVELOPMENT.md), and [test guide](TESTING.md).
 
 ## Install
 

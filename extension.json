@@ -1,12 +1,12 @@
 {
 	"name": "WikiForum",
-	"version": "2.9.0",
+	"version": "1.0.0",
 	"author": [
 		"Michael Chlebek",
 		"Jack Phoenix",
 		"Adam Carter (UltrasonicNXT)"
 	],
-	"url": "https://www.mediawiki.org/wiki/Extension:WikiForum",
+	"url": "https://github.com/loganpendragonmultiverse/forge-mediawiki-forum",
 	"descriptionmsg": "wikiforum-desc",
 	"license-name": "GPL-3.0-or-later",
 	"type": "other",
