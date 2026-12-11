@@ -4,7 +4,7 @@
 
 - Add [permanent links to individual replies](https://phabricator.wikimedia.org/T145992). Reply search results also link directly to the correct reply page.
 - Keep navigation compact on long discussions and mark the current page for assistive technology.
-- Fix topic edits rejecting valid one-character titles or text. Clamp out-of-range reply page requests to the last page.
+- Fix topic edits rejecting valid one-character titles or text. Clamp out-of-range board and reply pages to the last page.
 - Open a newly submitted reply on the page where it was saved.
 - Cover pagination, saved replies and anonymous permalink access in the disposable SQLite smoke test.
 

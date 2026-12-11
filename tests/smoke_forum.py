@@ -85,7 +85,9 @@ def main():
     assert reply in content.get_text(" ", strip=True), content.get_text(" ", strip=True)
 
     content = content_of(session.get(forum, timeout=20))
-    content = follow(follow(content, board), thread)
+    board_link = next(a["href"] for a in content.select("a[href]") if a.get_text(strip=True) == board)
+    content = content_of(session.get(urljoin(wiki, board_link), params={"page": 9999}, timeout=20))
+    content = follow(content, thread)
     for expected in (opening, reply):
         assert expected in content.get_text(" ", strip=True)
 
