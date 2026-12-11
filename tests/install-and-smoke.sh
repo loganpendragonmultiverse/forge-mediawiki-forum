@@ -14,7 +14,8 @@ cleanup() {
 trap cleanup EXIT
 
 version=1.43.13
-base_url=http://127.0.0.1:8873
+port=${WIKIFORUM_TEST_PORT:-8873}
+base_url="http://127.0.0.1:$port"
 export WIKIFORUM_TEST_PASSWORD
 WIKIFORUM_TEST_PASSWORD=$(python3 -c 'import secrets; print(secrets.token_urlsafe(24))')
 curl --fail --silent --show-error --location \
@@ -37,13 +38,16 @@ wfLoadExtension( 'WikiForum' );
 PHP
 php maintenance/run.php update --quick
 php maintenance/run.php update --quick
-php -S 127.0.0.1:8873 > "$fixture/php.log" 2>&1 &
+php -S "127.0.0.1:$port" > "$fixture/php.log" 2>&1 &
 server_pid=$!
 for _ in {1..20}; do
+  kill -0 "$server_pid"
   if curl --fail --silent --max-time 2 "$base_url/api.php?action=query&format=json" >/dev/null; then
     break
   fi
-  kill -0 "$server_pid"
   sleep 1
 done
-python3 "$extension_dir/tests/smoke_forum.py" "$base_url" ForumAdmin
+if ! python3 "$extension_dir/tests/smoke_forum.py" "$base_url" ForumAdmin; then
+  tail -60 "$fixture/php.log" >&2
+  exit 1
+fi

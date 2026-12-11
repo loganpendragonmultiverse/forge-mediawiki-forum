@@ -106,6 +106,7 @@
 	"wikiforum-move-thread": "Used as link text in reply page.",
 	"wikiforum-paste-thread": "Used as link text (and as tooltip for image).",
 	"wikiforum-quote": "Used as tooltip for button",
+	"wikiforum-reply-permalink": "Link label for a permanent link to an individual forum reply.",
 	"action-wikiforum-admin": "{{doc-action|wikiforum-admin}}",
 	"right-wikiforum-admin": "{{doc-right|wikiforum-admin}}",
 	"action-wikiforum-moderator": "{{doc-action|wikiforum-moderator}}",

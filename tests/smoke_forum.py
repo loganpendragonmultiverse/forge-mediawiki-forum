@@ -88,7 +88,33 @@ def main():
     content = follow(follow(content, board), thread)
     for expected in (opening, reply):
         assert expected in content.get_text(" ", strip=True)
-    print("PASS: category, board, thread, reply, and readback after reopening the thread")
+
+    for number in range(2, 12):
+        content = submit(content, text=f"{reply} number {number}")
+    assert f"{reply} number 11" in content.get_text(" ", strip=True)
+    page_one = content.select_one("a.mw-wikiforum-page[href*='page=1']")
+    assert page_one is not None
+    content = content_of(session.get(urljoin(wiki, page_one["href"]), timeout=20))
+    page_two = content.select_one("a.mw-wikiforum-page[href*='page=2']")
+    assert page_two is not None, content.get_text(" ", strip=True)
+    page_two_url = urljoin(wiki, page_two["href"])
+    content = content_of(session.get(page_two_url, timeout=20))
+    assert content.select_one('[aria-current="page"]').get_text(strip=True) == "02"
+    permalink = content.select_one(".mw-wikiforum-reply-permalink")
+    assert permalink is not None
+    reply_url = urljoin(wiki, permalink["href"])
+    fragment = urlparse(reply_url).fragment
+    assert fragment.startswith("reply_")
+    anonymous_reply = content_of(requests.get(reply_url, timeout=20))
+    assert f"{reply} number 11" in anonymous_reply.find(id=fragment).get_text(" ", strip=True)
+    assert len(anonymous_reply.select(".mw-wikiforum-reply-permalink")) == 1
+    overflow_page = content_of(session.get(page_two_url.replace("page=2", "page=9999"), timeout=20))
+    assert overflow_page.find(id=fragment) is not None
+    edit = overflow_page.select_one("a[href*='wfaction=editthread']")
+    assert edit is not None
+    edited = submit(content_of(session.get(urljoin(wiki, edit["href"]), timeout=20)), name=thread, text="X")
+    assert edited.select_one(".mw-wikiforum-thread-main p").get_text(strip=True) == "X"
+    print("PASS: disposable install, posting, persisted content, pagination, reply permalinks, and topic editing")
 
 
 if __name__ == "__main__":

@@ -115,7 +115,6 @@ class WikiForumGui {
 			return '';
 		}
 
-		$page = max( 1, $page );
 		$maxIssues = max( 0, $maxIssues );
 		$totalPages = (int)ceil( $maxIssues / $limit );
 
@@ -127,13 +126,24 @@ class WikiForumGui {
 
 		$links = [];
 
-		for ( $i = 1; $i <= $totalPages; $i++ ) {
+		$page = min( $totalPages, max( 1, $page ) );
+		$pages = array_unique( array_merge(
+			[ 1 ],
+			range( max( 1, $page - 2 ), min( $totalPages, $page + 2 ) ),
+			[ $totalPages ]
+		) );
+		$previous = 0;
+		foreach ( $pages as $i ) {
+			if ( $i > $previous + 1 ) {
+				$links[] = wfMessage( 'ellipsis' )->escaped();
+			}
+			$previous = $i;
 			$urlParams = array_merge( [ 'page' => $i ], $params );
 			$pageNumber = str_pad( (string)$i, 2, '0', STR_PAD_LEFT );
 
 			if ( $i === $page ) {
 				$links[] = Html::element( 'span',
-					[ 'class' => 'mw-wikiforum-page mw-wikiforum-current-page' ],
+					[ 'class' => 'mw-wikiforum-page mw-wikiforum-current-page', 'aria-current' => 'page' ],
 					$pageNumber
 				);
 			} else {
@@ -151,7 +161,7 @@ class WikiForumGui {
 			[ 'class' => 'mw-wikiforum-pagination' ],
 			Html::element( 'span',
 				[ 'class' => 'wikiforum-pagination-name' ],
-				wfMessage( 'wikiforum-pages' )->numParams( $pageNumber )->text()
+				wfMessage( 'wikiforum-pages' )->numParams( $totalPages )->text()
 			) .
 			wfMessage( 'word-separator' )->escaped() .
 			implode( wfMessage( 'word-separator' )->escaped(), $links )
