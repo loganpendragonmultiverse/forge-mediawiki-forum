@@ -4,4 +4,6 @@ The GitHub validation workflow installs MediaWiki 1.43 with SQLite, enables the 
 
 To repeat the test against your own disposable fixture, install `requests` and `beautifulsoup4`, export `WIKIFORUM_TEST_PASSWORD`, and run `python tests/smoke_forum.py http://127.0.0.1:8873 ForumAdmin`. Run PHP syntax checks on files under `includes` and `maintenance`.
 
-This test covers the SQLite install, category and board creation, thread and reply posting, and readback. It does not establish hosted wiki-farm compatibility or test upgrades from legacy databases.
+To provision and tear down the fixture automatically on Linux, install PHP CLI with SQLite, mbstring, intl and XML support, install the Python dependencies above, and run `bash tests/install-and-smoke.sh`. Set `WIKIFORUM_TEST_PORT` to an unused loopback port when running alongside another fixture.
+
+This test covers the SQLite install, category and board creation, thread and reply posting, readback, page bounds and anonymous access through a later-page reply permalink. Hosted wiki-farm compatibility and upgrades from legacy databases require separate verification.

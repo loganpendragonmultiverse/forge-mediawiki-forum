@@ -21,4 +21,4 @@ Use a disposable MediaWiki instance with a blank SQLite database and a fixture a
 python tests/smoke_forum.py http://127.0.0.1:8873 ForumAdmin
 ```
 
-The test signs in, creates a category and a board, posts a thread and reply, and checks that both posts persist after reopening the thread.
+On Linux, `bash tests/install-and-smoke.sh` provisions the disposable wiki, runs the same test and removes the fixture when it exits. The smoke test checks posting, readback and anonymous access to a reply permalink on another page.
