@@ -623,6 +623,7 @@ class WFForum extends ContextSource {
 		$thisPage = max( 1, $request->getInt( 'page', 1 ) );
 
 		if ( $maxPerPage > 0 ) {
+			$thisPage = min( $thisPage, max( 1, (int)ceil( $this->getThreadCount() / $maxPerPage ) ) );
 			$offset = ( $thisPage - 1 ) * $maxPerPage;
 			$threads = $this->getThreads( $sort, $maxPerPage, $offset );
 		} else {
