@@ -103,6 +103,26 @@ class WFReply extends ContextSource {
 		return $this->data->wfr_reply_id;
 	}
 
+	public function belongsTo( WFThread $thread ): bool {
+		return (int)$this->data->wfr_thread === (int)$thread->getId();
+	}
+
+	/** Return the zero-based position in the thread's chronological reply list. */
+	public function getPosition(): int {
+		$dbr = MediaWikiServices::getInstance()->getDBLoadBalancer()->getConnection( DB_REPLICA );
+		$timestamp = $this->data->wfr_posted_timestamp;
+		$earlierWithSameTimestamp = $dbr->expr( 'wfr_posted_timestamp', '=', $timestamp )
+			->and( 'wfr_reply_id', '<', (int)$this->getId() );
+		return $dbr->newSelectQueryBuilder()
+			->from( 'wikiforum_replies' )
+			->where( [
+				'wfr_thread' => $this->data->wfr_thread,
+				$dbr->expr( 'wfr_posted_timestamp', '<', $timestamp )->orExpr( $earlierWithSameTimestamp )
+			] )
+			->caller( __METHOD__ )
+			->fetchRowCount();
+	}
+
 	/**
 	 * Get the actor ID of the user who posted the reply
 	 *
@@ -334,6 +354,11 @@ class WFReply extends ContextSource {
 			$posted .= '<br /><i>' . $this->showEditedInfo() . '</i>';
 		}
 
+		$posted .= ' ' . Html::element(
+			'a',
+			[ 'href' => $this->getThread()->getURL( $this->getId() ), 'class' => 'mw-wikiforum-reply-permalink' ],
+			$this->msg( 'wikiforum-reply-permalink' )->text()
+		);
 		$avatar = WikiForum::showAvatar( $this->getPostedBy() );
 
 		return Html::openElement( 'tr' ) . Html::rawElement(
@@ -550,13 +575,14 @@ class WFReply extends ContextSource {
 			$logEntry->publish( $logid );
 		}
 
+		$thread->getOutput()->redirect( $thread->getURL( $replyId ), '303' );
+
 		// The following if block was originally copied from Comments
 		// @todo FIXME: could probably live elsewhere, eh
 		if ( ExtensionRegistry::getInstance()->isLoaded( 'Echo' ) ) {
 			global $wgEchoMentionOnChanges;
 			if ( !$wgEchoMentionOnChanges ) {
-				// @phan-suppress-next-line PhanTypeMismatchReturnProbablyReal
-				return null;
+				return '';
 			}
 
 			// Modified copypasta of EchoDiscussionParser#generateEventsForRevision with less Revision-ism!
@@ -590,7 +616,7 @@ class WFReply extends ContextSource {
 			);
 		}
 
-		return $thread->show();
+		return '';
 	}
 
 	/**

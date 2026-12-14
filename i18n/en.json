@@ -102,6 +102,7 @@
 	"wikiforum-move-thread": "Move thread",
 	"wikiforum-paste-thread": "Paste thread",
 	"wikiforum-quote": "Quote",
+	"wikiforum-reply-permalink": "Link to reply",
 	"action-wikiforum-admin": "add, edit and delete categories and forums on [[Special:WikiForum|the discussion board]]",
 	"right-wikiforum-admin": "Add, edit and delete categories and forums on [[Special:WikiForum|the discussion board]]",
 	"action-wikiforum-moderator": "edit and delete threads and replies on [[Special:WikiForum|the discussion board]]",
