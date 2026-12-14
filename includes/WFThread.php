@@ -298,13 +298,12 @@ class WFThread extends ContextSource {
 	 * @return string URL (not HTML-escaped)
 	 */
 	function getURL( $reply = false ) {
-		$fragment = '';
-
 		if ( $reply ) {
-			$fragment = 'reply_' . $reply;
+			return SpecialPage::getTitleFor( 'WikiForum', false, 'reply_' . $reply )
+				->getFullURL( [ 'thread' => $this->getId(), 'findreply' => $reply ] );
 		}
 
-		return SpecialPage::getTitleFor( 'WikiForum', $this->getName(), $fragment )->getFullURL();
+		return SpecialPage::getTitleFor( 'WikiForum', $this->getName() )->getFullURL();
 	}
 
 	/**
@@ -478,7 +477,7 @@ class WFThread extends ContextSource {
 	 * @return WFReply[]
 	 */
 	function getReplies( $limit = null, $offset = null ) {
-		$options = [ 'ORDER BY' => 'wfr_posted_timestamp ASC' ];
+		$options = [ 'ORDER BY' => [ 'wfr_posted_timestamp ASC', 'wfr_reply_id ASC' ] ];
 		if ( $limit !== null ) {
 			$options['LIMIT'] = max( 1, (int)$limit );
 			$options['OFFSET'] = max( 0, (int)( $offset ?? 0 ) );
@@ -793,10 +792,7 @@ class WFThread extends ContextSource {
 
 		$title = trim( $title );
 
-		if (
-			( $text && $title && strlen( $text ) == 1 ) ||
-			strlen( $title ) == 1
-		) {
+		if ( trim( $text ) === '' || $title === '' ) {
 			$error = WikiForum::showErrorMessage( 'wikiforum-error-edit', 'wikiforum-error-no-text-or-title' );
 			return $error . $this->show();
 		}
@@ -1111,6 +1107,15 @@ class WFThread extends ContextSource {
 		$currentPage = max( 1, $request->getInt( 'page', 1 ) );
 
 		if ( $maxPerPage > 0 ) {
+			$replyCount = (int)$this->getReplyCount();
+			$currentPage = min( $currentPage, max( 1, (int)ceil( $replyCount / $maxPerPage ) ) );
+			$targetId = $request->getInt( 'findreply' );
+			if ( $targetId > 0 ) {
+				$target = WFReply::newFromID( $targetId );
+				if ( $target && $target->belongsTo( $this ) ) {
+					$currentPage = intdiv( $target->getPosition(), $maxPerPage ) + 1;
+				}
+			}
 			$offset = ( $currentPage - 1 ) * $maxPerPage;
 			$replies = $this->getReplies( $maxPerPage, $offset );
 		} else {
@@ -1124,7 +1129,6 @@ class WFThread extends ContextSource {
 		$output .= $this->showFooter();
 
 		if ( $maxPerPage > 0 ) {
-			$replyCount = (int)$this->getReplyCount();
 			$output .= WikiForumGui::showFooterRow(
 				$currentPage,
 				$replyCount,
