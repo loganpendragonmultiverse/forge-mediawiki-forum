@@ -22,3 +22,7 @@ python tests/smoke_forum.py http://127.0.0.1:8873 ForumAdmin
 ```
 
 On Linux, `bash tests/install-and-smoke.sh` provisions the disposable wiki, runs the same test and removes the fixture when it exits. The smoke test checks posting, readback and anonymous access to a reply permalink on another page.
+
+## Release 1.0.2
+
+Patch glob, minimatch and semver in the frontend tools. Check scripts, translations and styles alongside the MediaWiki installation test.
