@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2 - 2026-12-16
+
+- Patch glob, minimatch and semver in the frontend tools. Check scripts, translations and styles alongside the MediaWiki installation test.
+
 ## 1.0.1
 
 - Add [permanent links to individual replies](https://phabricator.wikimedia.org/T145992). Reply search results also link directly to the correct reply page.
