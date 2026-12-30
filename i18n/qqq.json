@@ -142,5 +142,17 @@
 	"wikiforum-error-captcha": "Error message shown when the CAPTCHA is failed.",
 	"echo-category-title-wikiforum-comment": "{{doc-echo-category-title|tooltip=Echo-pref-tooltip-wikiforum-comment}}",
 	"echo-pref-tooltip-wikiforum-comment": "{{doc-echo-pref-tooltip|title=Echo-category-title-wikiforum-comment}}",
-	"notification-header-wikiforum-comment": "Header text for a notification when you are mentioned by another user in a WikiForum thread.\n* $1 - user's name (not suitable for GENDER).\n* $2 - user's name for use in GENDER.\n* $3 - name of the user viewing the notification, can be used for GENDER\n* $4 - link to Special:WikiForum/<the thread in which you were mentioned>.\n* $5 - thread name without the ''Special:WikiForum/'' part\n* $6 - numeric reply ID, used to build the URL fragment to link to the reply."
+	"notification-header-wikiforum-comment": "Header text for a notification when you are mentioned by another user in a WikiForum thread.\n* $1 - user's name (not suitable for GENDER).\n* $2 - user's name for use in GENDER.\n* $3 - name of the user viewing the notification, can be used for GENDER\n* $4 - link to Special:WikiForum/<the thread in which you were mentioned>.\n* $5 - thread name without the ''Special:WikiForum/'' part\n* $6 - numeric reply ID, used to build the URL fragment to link to the reply.",
+	"wikiforum-activity-report": "Forum activity label for Report for review.",
+	"wikiforum-activity-resolve": "Forum activity label for Resolve report.",
+	"wikiforum-activity-return": "Forum activity label for Reopen report.",
+	"wikiforum-activity-watch": "Forum activity label for Watch thread.",
+	"wikiforum-activity-unwatch": "Forum activity label for Stop watching.",
+	"wikiforum-activity-read": "Forum activity label for Mark all replies read.",
+	"wikiforum-activity-reason": "Forum activity label for Reason.",
+	"wikiforum-activity-desk": "Forum activity label for My forum activity.",
+	"wikiforum-activity-queue": "Forum activity label for Moderation queue.",
+	"wikiforum-activity-digest": "Forum activity label for Watched threads.",
+	"wikiforum-activity-check": "Forum activity label for Upgrade readiness.",
+	"wikiforum-activity-unread": "Forum activity label for $1 unread. $1 is the number of unread replies."
 }

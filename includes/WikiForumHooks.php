@@ -333,6 +333,7 @@ class WikiForumHooks implements
 			$file = "$dir/wikiforum.sqlite.sql";
 		}
 
+		$updater->addExtensionTable( 'wikiforum_activity', $dir . '/activity.sql' );
 		$updater->addExtensionTable( 'wikiforum_category', $file );
 		$updater->addExtensionTable( 'wikiforum_forums', $file );
 		$updater->addExtensionTable( 'wikiforum_threads', $file );

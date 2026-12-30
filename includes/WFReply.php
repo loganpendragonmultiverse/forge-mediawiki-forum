@@ -368,7 +368,7 @@ class WFReply extends ContextSource {
 				'colspan' => '2',
 				'id' => 'reply_' . $this->getId(),
 			],
-			( $avatar . WikiForum::parseIt( $this->getText() ) . WikiForumGui::showBottomLine( $posted, $this->getUser(), $this->showButtons() ) )
+			( $avatar . WikiForum::parseIt( $this->getText() ) . WikiForumActivity::controls( $this->getUser(), $this->getThread(), (int)$this->getId() ) . WikiForumGui::showBottomLine( $posted, $this->getUser(), $this->showButtons() ) )
 		) . Html::closeElement( 'tr' );
 	}
 

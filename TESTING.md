@@ -11,3 +11,8 @@ This test covers the SQLite install, category and board creation, thread and rep
 ## Frontend checks
 
 Use an updated Node.js 22 (22.22.2 or later). Run `npm ci --ignore-scripts`, `npm test` and `npm audit --audit-level=high` from the extension root. Grunt checks JavaScript, message files and styles. Keep ESLint 9 with grunt-eslint 26 until the Wikimedia configuration and plugins support a newer major. Review package overrides when updating the lockfile.
+
+The disposable fixture checks watched threads, unread counts, reply navigation,
+administrator readiness, report context, private history and reversal. Rehearse
+an upgrade on a separate copy with outbound delivery disabled. Compare known
+reply permalinks before and after both update passes.

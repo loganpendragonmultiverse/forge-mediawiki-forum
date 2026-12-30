@@ -138,5 +138,17 @@
 	"wikiforum-error-captcha": "Error - incorrect or missing CAPTCHA",
 	"echo-category-title-wikiforum-comment": "WikiForum",
 	"echo-pref-tooltip-wikiforum-comment": "Notify me when someone comments on a thread and mentions me.",
-	"notification-header-wikiforum-comment": "[[User:$1|$1]] {{GENDER:$2|mentioned}} {{GENDER:$3|you}} on [[$4#reply_$6|a reply]] on <strong>$5</strong>."
+	"notification-header-wikiforum-comment": "[[User:$1|$1]] {{GENDER:$2|mentioned}} {{GENDER:$3|you}} on [[$4#reply_$6|a reply]] on <strong>$5</strong>.",
+	"wikiforum-activity-report": "Report for review",
+	"wikiforum-activity-resolve": "Resolve report",
+	"wikiforum-activity-return": "Reopen report",
+	"wikiforum-activity-watch": "Watch thread",
+	"wikiforum-activity-unwatch": "Stop watching",
+	"wikiforum-activity-read": "Mark all replies read",
+	"wikiforum-activity-reason": "Reason",
+	"wikiforum-activity-desk": "My forum activity",
+	"wikiforum-activity-queue": "Moderation queue",
+	"wikiforum-activity-digest": "Watched threads",
+	"wikiforum-activity-check": "Upgrade readiness",
+	"wikiforum-activity-unread": "$1 unread"
 }
