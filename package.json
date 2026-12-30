@@ -14,9 +14,12 @@
 		"stylelint-config-wikimedia": "0.21.1"
 	},
 	"overrides": {
-		"glob": "14.0.6",
+		"glob": "14.0.9",
 		"@typescript-eslint/typescript-estree": {
-			"minimatch": "11.0.13"
-		}
+			"minimatch": "11.0.25"
+		},
+		"domutils": "4.1.0",
+		"js-yaml@^3": "3.15.3",
+		"js-yaml@^4": "4.3.3"
 	}
 }
