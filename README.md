@@ -26,3 +26,22 @@ On Linux, `bash tests/install-and-smoke.sh` provisions the disposable wiki, runs
 ## Release 1.0.2
 
 Patch glob, minimatch and semver in the frontend tools. Check scripts, translations and styles alongside the MediaWiki installation test.
+
+## Activity, upgrades and moderation
+
+For SQLite, run `python3 maintenance/rehearse.py /path/to/wiki-backup.sqlite`
+before updating. If needed, add `--prefix wiki_`. The command checks a disposable
+copy for missing parent threads and rehearses the new activity schema. It leaves
+your input unchanged. For other database engines use a separate test wiki.
+
+Run the MediaWiki database updater to add the activity table. On an isolated
+copy of an existing wiki, run it twice, sign in as a forum administrator and
+open **My forum activity**. Verify schema and permissions under **Upgrade
+readiness**, follow its sample reply permalink and try the moderation workflow
+before applying the upgrade on the original. Echo is optional.
+
+Watch a thread to see a private, on-demand digest. The thread link jumps to
+the first unread reply. Mark all replies read after catching up. Readers may
+report a thread or reply with a reason. Moderators can resolve or reopen
+reports and review prior decisions without altering the post. Report reasons
+remain in the moderator history. No email is sent.

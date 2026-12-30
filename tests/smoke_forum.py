@@ -116,6 +116,29 @@ def main():
     assert edit is not None
     edited = submit(content_of(session.get(urljoin(wiki, edit["href"]), timeout=20)), name=thread, text="X")
     assert edited.select_one(".mw-wikiforum-thread-main p").get_text(strip=True) == "X"
+    def activity(view, operation, reason=''):
+        form = view.select_one(f'form.wf-activity-{operation}')
+        assert form is not None, (operation, view.get_text(' ', strip=True)[:600])
+        fields = {i['name']: i.get('value', '') for i in form.select('input[type=hidden]')}
+        return content_of(session.post(urljoin(wiki, form['action']), data={**fields, 'reason': reason}, timeout=20))
+
+    desk = activity(overflow_page, 'watch')
+    assert desk.select_one('.wf-readiness')
+    assert '11 unread' in desk.select_one('.wf-watch').get_text(' ',strip=True)
+    target = desk.select_one('.wf-watch a')['href']
+    assert reply in content_of(session.get(urljoin(wiki,target), timeout=20)).get_text()
+    desk = activity(desk, 'read')
+    assert '0 unread' in desk.select_one('.wf-watch').get_text(' ',strip=True)
+    desk = activity(overflow_page.find(id=fragment), 'report', 'Review this reply')
+    assert reply in desk.select_one('.wf-ticket').get_text()
+    desk = activity(desk, 'resolve', 'Checked in context')
+    desk = activity(desk, 'return', 'Needs another look')
+    assert 'Checked in context' in desk.get_text() and 'Needs another look' in desk.get_text()
+    assert desk.select_one('.wf-activity-resolve')
+    assert not activity(desk, 'unwatch').select_one('.wf-watch')
+    public = content_of(requests.get(forum + '&activity=desk',timeout=20))
+    assert 'Needs another look' not in public.get_text() and not public.select_one('.wf-readiness')
+    print('PASS: readiness, watch digest, unread cursor, private reports and reversible decisions')
     print("PASS: disposable install, posting, persisted content, pagination, reply permalinks, and topic editing")
 
 

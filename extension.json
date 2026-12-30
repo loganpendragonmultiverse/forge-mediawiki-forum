@@ -77,6 +77,7 @@
 		}
 	},
 	"AutoloadClasses": {
+		"WikiForumActivity": "includes/WikiForumActivity.php",
 		"ApiWikiForumAdminDelete": "includes/api/ApiWikiForumAdminDelete.php",
 		"ApiWikiForumSetThreadStickiness": "includes/api/ApiWikiForumSetThreadStickiness.php",
 		"ApiWikiForumSort": "includes/api/ApiWikiForumSort.php",

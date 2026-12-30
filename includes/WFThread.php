@@ -1100,6 +1100,7 @@ class WFThread extends ContextSource {
 		$out->setPageTitle( $this->msg( 'wikiforum-topic-name', $this->getName() )->text() );
 		$out->setHTMLTitle( $this->msg( 'wikiforum-topic-name', $this->getName() )->text() );
 
+		$output .= WikiForumActivity::controls( $user, $this );
 		$output .= $this->showHeader();
 
 		// limiting

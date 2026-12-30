@@ -51,3 +51,6 @@ if ! python3 "$extension_dir/tests/smoke_forum.py" "$base_url" ForumAdmin; then
   tail -60 "$fixture/php.log" >&2
   exit 1
 fi
+
+# Verify the schema and reply sample against a separate copy of the populated wiki.
+python3 "$extension_dir/maintenance/rehearse.py" "$fixture/sqlite/forumtest.sqlite"
